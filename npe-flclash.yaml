@@ -1,0 +1,169 @@
+port: 7890
+socks-port: 7891
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+dns:
+  enable: true
+  ipv6: false
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - 8.8.8.8
+  - 1.1.1.1
+proxies:
+- name: YouTube-主站-www.youtube.com
+  type: http
+  server: www.youtube.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: YouTube-主站-youtube.com
+  type: http
+  server: youtube.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: YouTube-音乐-music.youtube.com
+  type: http
+  server: music.youtube.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: YouTube-榜单-charts.youtube.com
+  type: http
+  server: charts.youtube.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: YouTube-图片CDN-i.ytimg.com
+  type: http
+  server: i.ytimg.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: YouTube-搜索建议-suggestqueries-clients6.youtube.com
+  type: http
+  server: suggestqueries-clients6.youtube.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: SoundCloud-主站-soundcloud.com
+  type: http
+  server: soundcloud.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: SoundCloud-API-api.soundcloud.com
+  type: http
+  server: api.soundcloud.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: SoundCloud-API v2-api-v2.soundcloud.com
+  type: http
+  server: api-v2.soundcloud.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: SoundCloud-挂件API-api-widget.soundcloud.com
+  type: http
+  server: api-widget.soundcloud.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: SoundCloud-播放器-w.soundcloud.com
+  type: http
+  server: w.soundcloud.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: PeerTube-搜索索引-sepiasearch.org
+  type: http
+  server: sepiasearch.org
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: PeerTube-实例-framatube.org
+  type: http
+  server: framatube.org
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: media.ccc.de-主站-media.ccc.de
+  type: http
+  server: media.ccc.de
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: media.ccc.de-API-api.media.ccc.de
+  type: http
+  server: api.media.ccc.de
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: media.ccc.de-流媒体-streaming.media.ccc.de
+  type: http
+  server: streaming.media.ccc.de
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: Bandcamp-主站-bandcamp.com
+  type: http
+  server: bandcamp.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: Bandcamp-图片CDN-f4.bcbits.com
+  type: http
+  server: f4.bcbits.com
+  port: 443
+  tls: true
+  skip-cert-verify: true
+proxy-groups:
+- name: 全部节点
+  type: select
+  proxies:
+  - YouTube
+  - SoundCloud
+  - PeerTube
+  - media.ccc.de
+  - Bandcamp
+- name: YouTube
+  type: select
+  proxies:
+  - YouTube-主站-www.youtube.com
+  - YouTube-主站-youtube.com
+  - YouTube-音乐-music.youtube.com
+  - YouTube-榜单-charts.youtube.com
+  - YouTube-图片CDN-i.ytimg.com
+  - YouTube-搜索建议-suggestqueries-clients6.youtube.com
+- name: SoundCloud
+  type: select
+  proxies:
+  - SoundCloud-主站-soundcloud.com
+  - SoundCloud-API-api.soundcloud.com
+  - SoundCloud-API v2-api-v2.soundcloud.com
+  - SoundCloud-挂件API-api-widget.soundcloud.com
+  - SoundCloud-播放器-w.soundcloud.com
+- name: PeerTube
+  type: select
+  proxies:
+  - PeerTube-搜索索引-sepiasearch.org
+  - PeerTube-实例-framatube.org
+- name: media.ccc.de
+  type: select
+  proxies:
+  - media.ccc.de-主站-media.ccc.de
+  - media.ccc.de-API-api.media.ccc.de
+  - media.ccc.de-流媒体-streaming.media.ccc.de
+- name: Bandcamp
+  type: select
+  proxies:
+  - Bandcamp-主站-bandcamp.com
+  - Bandcamp-图片CDN-f4.bcbits.com
+rules:
+- MATCH,全部节点
